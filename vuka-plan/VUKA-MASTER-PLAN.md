@@ -5,6 +5,8 @@
 > Purpose: (1) list what in the original spec is mis-tuned for the Kenyan market, legally risky, or technically wrong; (2) give a corrected, phased build plan that an engineering team or AI coding assistant can execute.
 
 > **Revision 2 — market focus confirmed: football matches and stadium functions** (league and national-team football, rugby and athletics meets, stadium concerts, crusades and national-day functions). **Part D (Football and stadium focus) overrides Parts A–C where they conflict.** In particular, 3D moves back into the core product for stadium events, with automatic 2D fallback.
+>
+> **Revision 3 — scope: sport *and* entertainment.** Vuka is one platform with **vertical packs** (Sport, Live Music and Festivals, Nightlife, Stage and Comedy, Faith and Community, Expos and Shows). **Part E** adds the entertainment strategy and replaces D8 and D9 with a combined roadmap and go-to-market. Read the order of precedence as **E > D > A–C**.
 
 **How to read this:** Part A is the review: what to change and why. Part B is the corrected specification, which replaces the original wherever they disagree. Part C is the delivery plan. Items marked **⚠ VERIFY** are market facts (tariffs, fees, regulations) that change often. Confirm each one with the provider or a Kenyan advocate or tax agent before go-live. This document is engineering and product planning. It is not legal or tax advice.
 
@@ -61,6 +63,20 @@
   - D8. Revised roadmap (supersedes C1)
   - D9. Revised go-to-market (supersedes C2)
   - D10. Football-specific risks and KPIs
+- **Part E — Sport + entertainment platform (Revision 3, overrides D8–D9)**
+  - E1. Positioning: one platform, vertical packs
+  - E2. Entertainment segments and what each needs
+  - E3. Why sport + entertainment together is the right business
+  - E4. Entertainment features (new modules)
+  - E5. Venue experience for entertainment (3D, 2D and festival maps)
+  - E6. Money: revenue splits, artist deals and promoter advances
+  - E7. Discovery and fan growth
+  - E8. Regulatory and tax items specific to entertainment
+  - E9. Data model additions
+  - E10. Entertainment unit economics
+  - E11. Combined roadmap (supersedes D8)
+  - E12. Combined go-to-market (supersedes D9)
+  - E13. Entertainment risks and KPIs
 
 ---
 
@@ -1152,6 +1168,8 @@ The point: football is a **volume and B2B** business, not a percentage-of-cheap-
 
 ## D8. Revised roadmap (supersedes C1)
 
+> **Superseded by E11** (combined sport + entertainment roadmap). The stadium scope below is folded into E11.
+
 Partnership lead times (PSP, WhatsApp, sender ID, ODPC, **Sports Kenya / club MoUs**, venue modelling consent) start in week 1.
 
 ### Phase 0 — Foundations (weeks 0–4)
@@ -1193,6 +1211,8 @@ As C1 Phase 0, plus: venue operator MoU for **one flagship stadium** and **one o
 
 ## D9. Revised go-to-market (supersedes C2)
 
+> **Superseded by E12** for overall sequencing. The sport playbook below remains the sport track of E12.
+
 1. **Lead with gate integrity, not 3D.** The pitch to Sports Kenya, county sports departments and clubs: *"We stop gate leakage and fake tickets, give you live head counts and a post-match safety report, and your fans buy on M-Pesa or USSD in seconds."* Then show the 3D Stadium Control and seat POV. That's the "wow" that closes.
 2. **Pilot with one big club.** Two big Nairobi clubs (for example Gor Mahia and AFC Leopards) have the largest fan bases and the derby. One club partnership plus one stadium MoU is the beachhead **⚠ VERIFY** existing ticketing contracts.
 3. **Prove it on a derby.** One well-run derby (no gate crash, live heatmap, accurate revenue report) is a reference case for the whole market.
@@ -1232,6 +1252,301 @@ As C1 Phase 0, plus: venue operator MoU for **one flagship stadium** and **one o
 
 ---
 
+# PART E — SPORT + ENTERTAINMENT PLATFORM (REVISION 3)
+
+> Scope: **sport and stadium events remain the anchor; entertainment is a full second pillar.** This part overrides D8 and D9 and extends everything else. Entertainment-industry facts marked **⚠ VERIFY** must be confirmed with promoters, venues, collective management organisations or counsel.
+
+## E1. Positioning: one platform, vertical packs
+
+**Brand promise (all verticals):** *"Vuka — stadium-grade ticketing for every live experience."* What fans and organizers trust at a 40,000-seat derby (no fakes, no leaks, fast entry, honest numbers) is exactly what a concert promoter, festival or nightclub wants.
+
+**Architecture principle:** a **single core** (payments, ledger, signed credentials, gate system, organizer console, messaging, venue engine). **Vertical packs** are configuration plus a few modules, not separate products:
+
+| Pack | Templates | Pack-specific modules |
+|---|---|---|
+| **Sport** | League match, derby, national team, multi-day meet, season ticket | Segregation, turnstiles, Stadium Control, memberships (Part D) |
+| **Live Music and Festivals** | Stadium concert, grounds concert, multi-day festival, album launch, tour (multi-city) | Lineup and set times, festival map, wristband exchange, camping and shuttles, vendor stalls, presales, revenue splits |
+| **Nightlife** | Weekly club night, themed party, day party, boat party | Recurring events, table reservations with minimum spend, guestlists with plus-ones, door sales |
+| **Stage and Comedy** | Comedy special, theatre run, spoken word, dance | Reserved seating for small venues, multi-show runs, show-level scheduling |
+| **Faith and Community** | Crusade, gospel concert, conference, prayer day | Free RSVP at scale, group or church registration, donations or offerings |
+| **Expos and Shows** | Agricultural shows, car shows, trade expos, food festivals, motorsport spectator events | Day passes, exhibitor and vendor passes, parking, zone access |
+
+The buyer sees **one Vuka app and wallet** for every event. The organizer sees **the console tuned to their pack**.
+
+## E2. Entertainment segments and what each needs
+
+| Segment | Typical Kenyan shape | Ticket price band **⚠ VERIFY** | Must-haves | Nice-to-haves |
+|---|---|---|---|---|
+| **Major concerts** (local headliners, international tours) | Stadiums, Uhuru Gardens, Carnivore, KICC grounds | Mid–high; VIP/VVIP tables | Flash-sale handling, presales, phases, tables, gate integrity, revenue splits with artist teams | 3D seat or zone POV, PPV livestream for diaspora |
+| **Festivals** (music, food, culture; Nairobi and coast) | 1–3 days, multi-stage, camping at some | Mid; day and weekend passes | Wristband exchange, festival map, lineup, vendors, re-entry rules, Lipa Pole Pole | Artist follow and alerts, playlist links |
+| **Nightlife** | Weekly recurring in Westlands, Kilimani, Mombasa, Kisumu, Nakuru | Low–mid cover; high table spend | Recurring events in seconds, table bookings with deposit, guestlists, door sales | Loyalty (Nth visit free), promoter tracking |
+| **Comedy and theatre** | Small venues (National Theatre, cultural centres, hotels), multi-night runs | Low–mid | Reserved seating, multiple shows per event | Season subscriptions |
+| **Gospel and faith** | Concerts, crusades, conferences; very large audiences | Free to low | Free RSVP at scale, group registration, offerings | Live streaming |
+| **Expos, shows and motorsport** | Agricultural shows, car shows, rally spectator stages (for example WRC Safari Rally around Naivasha **⚠ VERIFY**) | Low–mid day passes | High-volume day passes, parking, exhibitor passes, multi-gate | Maps, schedules |
+| **Corporate and awards** | Galas, award shows, launches | Invite / tables | Invitations, tables, accreditation, invoice payment | Seating charts |
+
+**Priority order for entertainment:** (1) **stadium and grounds concerts** (same venues and gate kit as sport), (2) **festivals**, (3) **nightlife** (recurring weekly revenue), (4) **comedy and theatre**, (5) **faith and expos** (volume plus brand reach, often free).
+
+## E3. Why sport + entertainment together is the right business
+
+1. **Shared infrastructure, shared venues.** Kasarani, Nyayo, Talanta and Uhuru Gardens host both. One stadium model, one gate setup and one steward network serve football on Sunday and a concert on Saturday.
+2. **Complementary calendar.** The football season roughly runs across the second half of one year into the first half of the next **⚠ VERIFY** league calendar. Entertainment peaks in **December ("Decemba" festive season)**, Easter, long weekends and public holidays, and school holidays. Revenue and staff utilisation become far smoother than with either alone.
+3. **Margin mix.** Football terrace tickets are low-margin volume. Concert, festival, VIP and table tickets carry **higher average ticket value**, so a % fee works there (E10). Entertainment funds the sport build-out; sport delivers volume, trust and government relationships.
+4. **Cross-sell the same fans.** A 25-year-old who buys a derby ticket also goes to concerts and clubs. One wallet, one phone number, consented recommendations.
+5. **One trust story.** "Zero fakes at the derby" is the best possible marketing for a festival promoter worried about counterfeit tickets.
+
+## E4. Entertainment features (new modules)
+
+### E4.1 Lineups, schedules and multi-stage events
+
+- `performers` (artist profiles: name, photo, socials, streaming links) and `sessions` (stage, start, end).
+- Event page shows the **lineup and set times**. Fans can **favourite sets** for a personal schedule with reminders (WhatsApp, opt-in).
+- **Set-time changes** are pushed to fans who favourited that set.
+- Streaming links to the platforms popular in Kenya (for example Boomplay, Audiomack, Spotify, YouTube **⚠ VERIFY** current usage) for discovery. Link-out only; no embedded audio licensing.
+
+### E4.2 Presales and access codes
+
+- **Fan-club or artist presale:** unique or shared codes, per-code caps, a time window.
+- **Sponsor presale:** for example a bank's or telco's customers via a code or BIN range (cards). M-Pesa equivalents through partner codes.
+- **Waitlist:** sold-out events collect phone numbers. Released tickets (refunds, resale returns, production holds released) go to the waitlist first, with a timed claim link.
+
+### E4.3 Festivals
+
+- **Wristband exchange** (B4.1): first scan at the exchange tent issues a physical wristband (optionally with an NFC or barcode ID linked to the ticket). Re-entry rules per event (none, unlimited, N times).
+- **Day and weekend passes**, camping, glamping and car-camping add-ons, **shuttle tickets** with seat inventory per departure.
+- **Festival map** (E5) with stages, bars, food, toilets, medical, water points, lost and found, exits.
+- **Vendor and stall management:** vendors apply, pay a **stall fee** through Vuka, get vendor passes (staff count limits) and a stall location on the map. Vendors take customer payments through **their own M-Pesa Till**. Vuka does **not** run festival "cashless" stored-value wristbands (that is e-money; see A3). Partner with a licensed provider later if required.
+
+### E4.4 Nightlife
+
+- **Recurring events:** "every Friday" series auto-generated weeks ahead. Edit one or all.
+- **Table reservations with minimum spend:** the deposit is paid through Vuka (ticket-like credential). The venue applies the deposit against the bar bill (the venue's POS remains the source of truth for spend). Clear deposit terms (credit against spend, not refundable within X hours).
+- **Guestlists:** promoters each get a guestlist quota with plus-ones, closing time (for example free before 11pm) and SMS confirmations. Door staff check the list in the gate app.
+- **Door sales:** fast STK at the door (gate sales mode) and a **QR poster at the queue**.
+- **Loyalty (Phase 3):** attendance-based perks (Nth visit free, skip-the-line), computed from scan history with consent.
+- **Age gating:** 18+ events need an ID check at the door; the ticket shows "18+" on the gate screen.
+
+### E4.5 Stage and comedy
+
+- **Multi-show runs:** one production, many performances (dates and times), each with its own seat map and inventory.
+- **Small-venue seat maps** built in a 2D seat-map editor (rows, curves, aisles, accessible seats) in under 30 minutes.
+- **Subscriptions (Phase 3):** for example "3 shows" packs for theatre companies or comedy collectives.
+
+### E4.6 Faith and community
+
+- **Free RSVP at scale** (tens of thousands) with capacity per zone. Group registration by church or organisation with a leader managing names.
+- **Offerings and donations:** a payment flow separate from tickets, with its own reporting. Organizer is the recipient via licensed PSP (same agency model). Check whether any charitable-fundraising rules apply **⚠ VERIFY**.
+- **Bus and transport coordination:** group transport passes for church buses.
+
+### E4.7 Livestream and pay-per-view (Phase 3–4)
+
+- A **diaspora opportunity**: Kenyans abroad (Gulf, UK, US) pay for concerts, comedy specials and gospel events.
+- Vuka sells a **stream access credential** (card + M-Pesa via family members at home). Streaming is delivered by a partner video platform (signed playback URLs, one active session per credential, geo rules if rights require).
+- Requires **broadcast and performance rights clearance** by the organizer (E8).
+
+### E4.8 Artist and promoter tools
+
+- **Artist view (read-only):** real-time sales and gate counts for events where the artist has a door deal. This is the transparency artists want from promoters, and matches the club-revenue-transparency pitch in sport.
+- **Tour mode:** one tour, many city events, shared branding, combined reporting, per-city promoters and splits.
+- **Merch pre-orders** collected at the venue booth (original spec's merch module), with the artist or label as payee via splits (E6).
+
+## E5. Venue experience for entertainment (3D, 2D and festival maps)
+
+| Event type | Default visual | 3D? |
+|---|---|---|
+| Stadium concert | Stadium model with concert overlay (`Center_EndStage` / `Center_360Stage`, `Floor_*` zones) | **Yes**: same flagship GLBs as sport; seat or zone POV toward the stage; obstructed views flagged |
+| Grounds concert / festival (Uhuru Gardens, Carnivore, racecourses) | **Illustrated 2D festival map** (stages, zones, facilities) | Optional: procedural ground layout for promoters' planning in Venue Studio; buyers rarely need 3D here |
+| Arena / hall / theatre | 2D seat map | Phase 3 for flagship halls (for example KICC halls **⚠ VERIFY** operator consent) |
+| Club / lounge | Floor plan with table positions (2D) | No; a table photo per section sells better |
+| Expo / show grounds | 2D map with halls and parking | No |
+
+**Venue Studio for promoters** (Phase 3) becomes a strong selling tool: choose stage type and position, see floor and stand capacity, sightlines and obstructed seats, then price zones by view. This extends the original spec's "stage swap and mesh-to-tier mapper" to grounds as well as stadiums.
+
+**Festival map spec:** a vector map (SVG/GeoJSON) authored in the console. Layers: stages, food, bars, toilets, medical, water, ATMs and M-Pesa agents, gates, exits, camping, parking. Works **offline** in the PWA (cached with the ticket). The fan's own position is shown only if they opt in to location.
+
+## E6. Money: revenue splits, artist deals and promoter advances
+
+Entertainment money flows are more complex than sport. Make them first-class:
+
+### E6.1 Split rules (settlement waterfall)
+
+Configurable per event, executed only through the **licensed PSP** (agency model, A3). Example waterfall:
+
+```
+Gross ticket sales
+ − refunds and chargebacks
+ − Vuka fees (+ VAT)
+ − promoter/affiliate commissions (− WHT)
+ = Net gate
+ → Venue share (e.g. 10% of net gate, or fixed hire already paid)
+ → Artist door deal (e.g. 60% of net gate after promoter costs cap)  ⚠ requires agreed cost reporting
+ → Co-promoter A 50% / Co-promoter B 50% of remainder
+```
+
+- Every payee has a verified payout destination (with the 2-person approval rule, B5.6).
+- Each payee gets its own **statement** and, where Vuka pays them, tax documents.
+- Splits can be **visible to all parties in real time**. This is a big trust feature in a market where disputes over gate numbers are common.
+
+### E6.2 Promoter advances for entertainment
+
+- Same risk-scored advances as B5.6, tuned for entertainment's bigger pre-event costs (artist deposits, stage, sound, security, marketing).
+- **Artist no-show and cancellation risk** is higher than in sport. Use reserves, require cancellation insurance evidence for large advances where available **⚠ VERIFY** local insurance products, and keep advances ≤ the refund-adjusted net.
+- **International acts:** fees are usually in USD. Vuka settles in KES only. The promoter handles FX. Vuka can show USD-equivalent reporting.
+
+### E6.3 Tables and minimum spend
+
+The deposit is recorded as organizer revenue in Vuka's ledger. The **remaining spend happens on the venue's POS**, outside Vuka. No stored balances on the Vuka side.
+
+## E7. Discovery and fan growth
+
+Sport fans find fixtures through their club. Entertainment fans need **discovery**, so Vuka needs a light consumer layer:
+
+- **"What's on" pages** by city (Nairobi, Mombasa, Kisumu, Nakuru, Eldoret), by weekend and by category. SEO-friendly, server-rendered, very light.
+- **Follow** artists, venues, organizers and clubs. Opt-in WhatsApp or SMS alerts for new events and presales (consent per DPA).
+- **Share cards:** auto-generated vertical images for **WhatsApp Status, Instagram Stories and TikTok** ("I'm going — get yours on Vuka"), with an attribution link (referral credit optional).
+- **Group plans:** share an event to a WhatsApp group, see who is going (opt-in), then start a **Chama** purchase from the group.
+- **Calendar integration** and reminders.
+- **Recommendations:** simple and transparent (same artist, same venue, same category, friends going). Only for consented users; no third-party ad trackers on checkout.
+- **Content partnerships:** entertainment media, radio stations and influencers. Event short codes for radio adverts (USSD).
+
+## E8. Regulatory and tax items specific to entertainment
+
+| Area | Note | Product response |
+|---|---|---|
+| **Music copyright licensing** | Public performance of music needs licences from the collective management organisations (for example MCSK, KAMP, PRISK) **⚠ VERIFY** current CMO structure and tariffs | Event checklist item; organizer uploads licence for "Verified Event" |
+| **Film and content classification** | Some content (film screenings, possibly stage or broadcast content) may fall under the Kenya Film Classification Board **⚠ VERIFY** scope | Checklist item for screenings and livestreams; age ratings on event pages |
+| **Alcohol** | Liquor licensing at venues and events; **18+ for alcohol** (Alcoholic Drinks Control Act) | 18+ flag, gate ID check prompt, no marketing to minors |
+| **Noise and curfew** | NEMA noise regulations and county by-laws affect end times **⚠ VERIFY** | End-time field; permit uploads |
+| **Non-resident artist payments** | Payments to non-resident entertainers may attract **withholding tax** **⚠ VERIFY** rate and who withholds | Vuka does not pay foreign artists directly in v1; the promoter handles it. If splits include non-residents later, add WHT handling with tax advice |
+| **Livestream rights** | Recording and broadcast rights from artists, labels and the venue | Rights confirmation required before PPV goes on sale |
+| **Promotions and giveaways** | Ticket giveaways or sweepstakes may fall under betting, lotteries and gaming rules if paid entry is involved **⚠ VERIFY** | Only allow free-entry giveaways; no paid raffles |
+| **Consumer protection** | Artist substitution or lineup changes affect refund rights | Policy: headliner cancellation → refund window opens automatically |
+
+## E9. Data model additions (extends B16)
+
+```sql
+event_series(id, org_id FK, title, recurrence_rule text, template_event_id FK, status)   -- nightlife, theatre runs
+performers(id, name, slug UNIQUE, bio, image_url, links jsonb, verified bool)
+event_performers(event_id FK, performer_id FK, billing_order int, is_headliner bool)
+stages(id, event_id FK, name, map_feature_id)
+sessions(id, event_id FK, stage_id FK, performer_id FK NULL, title, starts_at, ends_at)
+session_favourites(buyer_id FK, session_id FK, notify bool)                             -- consented
+presale_codes(id, event_id FK, kind CHECK IN ('fan_club','sponsor','artist','promoter','private'),
+  code_hash bytea, max_uses int, uses int, per_phone_cap int, starts_at, ends_at)
+waitlist_entries(id, event_id FK, tier_id FK NULL, buyer_id FK, position int, offered_at, offer_expires_at, status)
+tables(id, event_id FK, label, map_feature_id, capacity int, deposit_kes int, min_spend_kes int, status)
+guestlists(id, event_id FK, promoter_affiliate_id FK NULL, quota int, closes_at)
+guestlist_entries(id, guestlist_id FK, name, phone_bidx, plus_ones int, checked_in_count int)
+vendors(id, event_id FK, business_name, contact_phone_bidx, stall_fee_kes, stall_feature_id, staff_passes int, status)
+festival_maps(id, event_id FK, geojson jsonb, version int)
+revenue_split_rules(id, event_id FK, version int, waterfall jsonb, approved_by uuid[], effective_at)
+split_payees(id, event_id FK, payee_destination_id FK, role CHECK IN ('promoter','co_promoter','venue','artist','label','vendor','other'))
+stream_products(id, event_id FK, provider, playback_policy jsonb, price_kes, rights_confirmed bool)
+stream_access(id, stream_product_id FK, buyer_id FK, credential_hash bytea, active_session_id, status)
+follows(buyer_id FK, target_type CHECK IN ('performer','venue','organization','club'), target_id uuid, notify bool, created_at)
+```
+
+Extend `ticket_tiers.booking_mode` with `'day_pass'`, `'session'` (theatre run performance) and `'stream'`. Extend `events` with `pack` (`sport`, `music_festival`, `nightlife`, `stage_comedy`, `faith_community`, `expo_show`) and `age_rating`.
+
+## E10. Entertainment unit economics
+
+Illustrative only; **⚠ VERIFY** every cost and price assumption.
+
+| Scenario | Assumptions | Platform revenue |
+|---|---|---|
+| **Grounds concert, 8,000 fans** | 6,000 regular × KES 2,500; 1,800 VIP × KES 6,000; 25 tables × KES 100,000; 5% organizer fee + KES 50 buyer fee | ≈ 0.75M + 0.54M + 0.13M + 0.39M ≈ **KES 1.8M** |
+| **Weekly club night** | 400 covers × KES 1,000 + 15 table deposits × KES 20,000; 5% fee | ≈ 35k per night ≈ **KES 1.8M / year** per venue |
+| **Festival, 2 days, 12,000 fans** | Mix of day and weekend passes, camping, vendors (40 stalls × KES 30,000 stall fee, 5%) | **KES 2–3M** including vendor fees |
+| **Gospel concert, 20,000 free RSVPs** | Free tier; SMS credits bundle + donations at 3% | Low direct revenue; **high acquisition value** (20k new verified phone users) |
+
+**Pricing for entertainment:** 5% organizer fee (negotiable down to 3.5–4% for high-volume promoters) + flat buyer booking fee by price band. Free events stay free (paid SMS credits optional). Nightlife SaaS bundle (monthly fee for recurring events, guestlists and tables, with lower per-ticket fees). **Higher average ticket values make entertainment the margin engine** that funds sport.
+
+## E11. Combined roadmap (supersedes D8)
+
+Two tracks share one core. Partnership lead times (PSP, WhatsApp, sender ID, ODPC, venue MoUs, **club and promoter pilots**) start in week 1.
+
+| Phase | Weeks | Core (shared) | Sport track | Entertainment track | Acceptance |
+|---|---|---|---|---|---|
+| **0 Foundations** | 0–4 | Entity, PSP, ledger, RLS, audit chain, signed credentials, spatial JSON | Stadium MoU, pilot clubs, flagship venue survey | **2–3 pilot promoters** (one stadium/grounds concert, one nightlife group) | Sandbox STK → balanced ledger; RLS and chain tests pass |
+| **1 Launch** | 5–14 | Checkout, M-Pesa/Airtel/card, reconciliation, WhatsApp/SMS, USSD, gate PWA, organizer console, price phases, tables, comps, promoter codes | Football templates, segregation rules, 3D section picker + 2D fallback, Stadium Control 2D | **Concert templates (stadium + grounds), tables with deposits, guestlists, recurring nightlife events, door sales** | 3 league matches + 1 high-attendance fixture + **2 concerts + 4 club nights**. 0 double-sold seats; 0 duplicate admits; payment→ticket p95 ≤ 20s |
+| **2 Scale** | 15–24 | Rotating credentials, transfers, Lipa Pole Pole, Chama, advances, waiting room, eTIMS, campaigns | Turnstiles/Gate Edge, 3D heatmap, season tickets, memberships, upgrades | **Festivals (wristband exchange, lineup and set times, festival map, vendors, camping, shuttles), presales and waitlists, revenue splits v1, "What's on" discovery + follows + share cards** | Full-stadium derby + **a multi-day festival** delivered; LPP/Chama completion ≥ 70%; first split settlements accepted by all parties |
+| **3 Platform** | 25–36 | Official resale, Venue Studio, Google Wallet, organizer API | Procedural county stadiums, sponsor 3D inventory, accreditation v2 | **Theatre and comedy runs and seat-map editor, faith and community pack, expos and shows pack, artist view and tour mode, nightlife loyalty, merch pre-orders** | 10+ venues; 30+ active organizers; resale live |
+| **4 Expansion** | 37+ | Regional rails **⚠ VERIFY**, data products | AFCON 2027 window: fan zones and stadium ops toolkit | **Livestream PPV for diaspora**, East Africa tours (multi-country) | Diaspora PPV revenue; first cross-border tour |
+
+**Cut or deferred:** WebXR AR, stored-value cashless wristbands, NFT tickets, Apple Wallet until iOS share justifies it.
+
+## E12. Combined go-to-market (supersedes D9)
+
+### E12.1 Sequencing
+
+1. **Months 0–3: credibility events.** One flagship football fixture (sport track, D9) and **one large concert at a grounds or stadium venue**. Both run with Vuka ops on site. Publish results: attendance, entry speed, zero fakes.
+2. **Months 3–6: recurring revenue.** Sign **nightlife groups** (weekly events) and **comedy collectives**. Low acquisition cost, weekly usage, steady fee income between big events.
+3. **Months 4–9: Decemba push.** The December festive season is the entertainment peak. Have festivals, concerts and coastal events (Mombasa, Diani, Watamu, Lamu **⚠ VERIFY** event calendars) signed by **September–October**. Run a "Decemba on Vuka" campaign.
+4. **Ongoing: faith and community** free events for reach. Every free RSVP adds a verified phone number and a future buyer.
+
+### E12.2 Offer by segment
+
+| Segment | Hook | Offer |
+|---|---|---|
+| Concert promoters | No fakes, fast gates, transparent splits, advances | Gate team on site for first event; advance after the second; 3D/Venue Studio for stadium shows |
+| Festivals | Wristbands, maps, vendors, Lipa Pole Pole for early birds | Festival pack set-up support; vendor fee processing |
+| Nightlife | Tables, guestlists, recurring events in seconds | Nightlife SaaS bundle; door QR posters; promoter leaderboards |
+| Comedy and theatre | Easy seat maps, multi-show runs | Free seat-map build for first run |
+| Faith | Free RSVP at scale, group registration | Free; SMS credits at cost |
+| Expos and motorsport | High-volume day passes, parking | Gate kit rental + day-pass fee |
+| Artists and managers | Real-time numbers, merch, fan follows | Artist view free; fan presale tools |
+
+### E12.3 Channels
+
+- **Promoter network and artist managers** (relationship sales, as in sport).
+- **Influencers and promoters** with affiliate codes and transparent commission payouts.
+- **Radio + USSD short codes**, outdoor posters with QR codes.
+- **Fan-made share cards** on WhatsApp Status, Instagram and TikTok.
+- **Venue partnerships:** venues recommending Vuka to the promoters who hire them (with a venue rev share).
+- **Telco, bank and beverage sponsors:** presales for their customers; co-branded campaigns.
+
+### E12.4 Competitive position in entertainment
+
+Entertainment already has established Kenyan ticketing players **⚠ VERIFY** current market share and fees. Vuka wins by:
+
+1. **Stadium-grade gate security** proven in sport (incumbents rarely run full gate operations).
+2. **Transparent splits and artist view**, which addresses the trust gap between promoters, artists and venues.
+3. **Promoter advances** tied to risk scoring.
+4. **Kenyan payment behaviour built in:** Lipa Pole Pole, Chama, USSD, WhatsApp-native.
+5. **3D and Venue Studio** for stadium and large-grounds shows, which nobody else offers locally.
+
+Avoid a price war: match on fees where needed, but sell on outcomes (sell-through, zero fakes, faster settlement).
+
+## E13. Entertainment risks and KPIs
+
+### Risks (additions to C4 and D10)
+
+| Risk | Likelihood | Impact | Mitigation |
+|---|---|---|---|
+| Artist no-show or cancellation after advance | Med | High | Reserves, advance caps, insurance evidence, automatic refunds |
+| Exclusive deals between promoters and incumbent platforms | Med | Med | Target renewals; win on a pilot event; gate-only mode alongside incumbents |
+| Fake events using famous artists' names | Med | High | Organizer KYC, artist or management confirmation for headliners above a threshold, "Verified Event" badge |
+| Split disputes between co-promoters, artists and venues | Med | Med | Signed split rules (`revenue_split_rules` versioned and approved by all payees), shared real-time view |
+| Nightlife table no-shows and deposit disputes | Med | Low | Clear deposit terms at checkout; venue-configured policy |
+| Seasonality (Decemba spike) overloads ops | High | Med | Hire and train seasonal gate staff in Q3; load test before December |
+| Livestream piracy | Med | Low–Med | Signed URLs, single session per credential, watermarking via provider |
+| Copyright or KFCB non-compliance by organizers | Med | Med | Checklist + uploads before "Verified"; policy allows takedown |
+
+### KPIs (additions to C6 and D10)
+
+| KPI | Target (12 months post-launch) |
+|---|---|
+| Entertainment share of gross ticket value | ≥ 50% |
+| Active recurring nightlife series | ≥ 20 |
+| Festival pass sell-through via Lipa Pole Pole | ≥ 25% of passes |
+| Repeat buyers across verticals (sport ↔ entertainment) | ≥ 20% of buyers |
+| Presale-to-general-sale conversion | Tracked per event |
+| Promoter retention (2+ events) | ≥ 60% |
+| Split statements disputed | < 2% |
+| December peak: checkout success at peak minute | ≥ 98% of requests served without error |
+
+---
+
 ## Appendix 1 — Original → revised mapping (quick reference)
 
 | Original element | Status |
@@ -1257,3 +1572,5 @@ As C1 Phase 0, plus: venue operator MoU for **one flagship stadium** and **one o
 | `org_members.pin_hash` | **Replaced** by `gate_staff` + device enrolment |
 | audit_logs | **Upgraded** to hash-chained + signed anchors |
 | (missing) price phases, tables, gate sales, advances, refunds, consent, resale | **Added** |
+| Artist merch shop | **Kept**, as merch pre-orders with artist or label as split payee (E4.8) |
+| (missing) lineups, festivals, nightlife, theatre runs, faith and expo packs, splits, discovery, PPV | **Added** in Part E (vertical packs on one core) |

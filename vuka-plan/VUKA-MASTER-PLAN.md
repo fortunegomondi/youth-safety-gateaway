@@ -4,6 +4,8 @@
 > Source reviewed: *Vuka Complete Self-Contained Architecture Prompt* (6 pp., Revanics Tech).
 > Purpose: (1) list what in the original spec is mis-tuned for the Kenyan market, legally risky, or technically wrong; (2) give a corrected, phased build plan that an engineering team or AI coding assistant can execute.
 
+> **Revision 2 — market focus confirmed: football matches and stadium functions** (league and national-team football, rugby and athletics meets, stadium concerts, crusades and national-day functions). **Part D (Football and stadium focus) overrides Parts A–C where they conflict.** In particular, 3D moves back into the core product for stadium events, with automatic 2D fallback.
+
 **How to read this:** Part A is the review: what to change and why. Part B is the corrected specification, which replaces the original wherever they disagree. Part C is the delivery plan. Items marked **⚠ VERIFY** are market facts (tariffs, fees, regulations) that change often. Confirm each one with the provider or a Kenyan advocate or tax agent before go-live. This document is engineering and product planning. It is not legal or tax advice.
 
 ---
@@ -48,6 +50,17 @@
   - C4. Risk register
   - C5. Pre-launch checklist
   - C6. KPIs
+- **Part D — Football and stadium focus (Revision 2, overrides A–C)**
+  - D1. The football and stadium market: what is different
+  - D2. Stadium event types and inventory model
+  - D3. 3D strategy for stadiums (revised)
+  - D4. Matchday operations: gates, turnstiles, segregation, stewarding
+  - D5. Clubs, season tickets and memberships
+  - D6. Safety, security and regulatory requirements for sport
+  - D7. Football unit economics and B2B pricing
+  - D8. Revised roadmap (supersedes C1)
+  - D9. Revised go-to-market (supersedes C2)
+  - D10. Football-specific risks and KPIs
 
 ---
 
@@ -57,7 +70,7 @@
 
 | # | Original | Problem | Change |
 |---|---|---|---|
-| 1 | **3D stadium (`.glb`) is the core purchase experience** | Most Kenyan paid events are **general admission (GA)** with Regular / VIP / VVIP tiers: festivals, concerts at Uhuru Gardens or Carnivore, comedy, church and gospel events, campus events. Reserved seating is mostly stadium football and theatre. Most buyers use entry-to-mid Android phones on metered data. A 1.5 MB GLB plus about 600 KB of three.js puts a large cost in front of the purchase. | Build **2D-first and lite by default**. 3D becomes a progressive "Explore venue" enhancement for flagship venues and for upgrade upsells. Checkout must never wait for WebGL. |
+| 1 | **3D stadium (`.glb`) is the core purchase experience** | *(Revised in Part D.)* For **stadiums**, 3D is justified: sectioned seating, home/away segregation, VIP and hospitality upsell, and operations heatmaps. Two problems remain. Most football buyers use entry-level Android phones on metered data. And a terrace ticket must be buyable in seconds on matchday. | **3D stays core for stadium events**, but **capability-gated with automatic 2D fallback**. The 3D chunk loads *after* the buy button is usable, and the **terrace "Quick Buy" path never touches WebGL**. 3D is used most where it earns money: VIP and hospitality, upgrades, sponsor inventory and the ops heatmap. See D3. |
 | 2 | **No price phases** | Kenyan pricing follows **Early Bird → Advance → Gate** (sometimes "Flash Sale" too). The spec only has a single `price_kes` per tier. | Add `price_phases` with automatic cut-over by date or quantity sold. Make the countdown to the next price phase a main conversion lever. |
 | 3 | **No VIP tables or bottle packages** | VVIP at Kenyan events often means a **table/booth for 6–10 people with a bottle package**. | Add booking mode `table`, plus add-on packages for bottles, parking and merch. |
 | 4 | **"Vuka Wallet" plus the platform collecting and holding funds** | Holding customer or organizer funds, or storing value, falls under the **National Payment System Act** and needs **CBK** authorization (PSP or e-money). Running that without a license is a serious regulatory risk. | Never hold funds on your own books. Collect through a **CBK-licensed PSP/aggregator** with split settlement or sub-accounts and a trust/escrow arrangement. The "wallet" holds tickets only, never money. |
@@ -66,7 +79,7 @@
 | 7 | **Rotating QR plus PDF download plus SMS delivery** | A PDF or SMS ticket cannot rotate. Feature-phone users cannot show a rotating QR at all. | Use **tiered credentials**: rotating (PWA or app), static signed QR (PDF or WhatsApp image), and SMS short code with ID-name check. Offline duplicate control covers all three. |
 | 8 | **"HMAC verification" on payment webhooks** | **Safaricom Daraja callbacks are not HMAC-signed.** | Use secret-path callback URLs plus a Safaricom IP allowlist **⚠ VERIFY**, then **always re-confirm** with the Transaction Status or STK Query API. Store an idempotency key per callback. Run a reconciliation job against M-Pesa statements. Use HMAC only where the PSP supports it (IntaSend, Paystack and others). |
 | 9 | **WebXR AR wayfinder** | iOS Safari has no immersive-AR WebXR. Most budget Android phones lack ARCore. Cost is high and use is low. | **Cut from roadmap.** Replace with a 2D venue map, gate assignment ("Enter via Gate 7"), and a Google Maps deep link. |
-| 10 | **Collect national ID** | Breaches the data minimisation principle (DPA 2019 s.25). It is not needed to sell a ticket. | Do not collect buyer national IDs. Check ID physically at the gate only for 18+ events. KYC applies to **organizers and payees**, not buyers. |
+| 10 | **Collect national ID** | Breaches the data minimisation principle (DPA 2019 s.25) when collected by default. | **Off by default.** Turn it on per match only for **high-risk fixtures** where the federation, CAF or the police require named or ID-linked tickets (see D6). Then store only an encrypted value plus a blind index, purge it after the event, and cover it in the DPIA. KYC applies to organizers and payees. |
 | 11 | **Corporate identity: "Revanics Tech Inc." at `revanics.vercel.app`** | "Inc." is a US entity form. Daraja go-live, KRA PIN, eTIMS, PSP merchant onboarding and ODPC registration all need a **Kenyan-registered entity**. A `vercel.app` domain hurts trust with organizers and banks. | Register **Revanics Tech Ltd** (Kenya, Companies Act 2015) or a Kenyan subsidiary. Use a proper domain (for example `revanics.co.ke`). |
 | 12 | **Scope: 5 subdomains plus 3D plus USSD plus WhatsApp plus AR plus merch plus B2C at once** | Too much to ship well. Ticketing trust is won or lost on **payment reliability and gate entry**, not 3D. | Ship a ruthless MVP in the order **Pay → Deliver → Scan → Settle**. Add differentiators in phases (Part C). |
 
@@ -113,7 +126,7 @@
 - **Venue nicknames** (for example terrace names) must be **confirmed with the venue or organizer**. Do not hard-code fan nicknames in the seed data without checking them.
 - **Venue list:** add **Talanta Stadium** (Nairobi, built for AFCON 2027 **⚠ VERIFY** completion status), KICC grounds, Kenya National Theatre, Ngong Racecourse, and Mombasa and Kisumu venues (for example Mama Ngina Waterfront, Jomo Kenyatta Stadium Kisumu). Mombasa, Kisumu, Nakuru and Eldoret are under-served markets.
 
-### A2.5 Market timing: AFCON 2027 (Kenya, Uganda, Tanzania co-host)
+### A2.5 Market timing: AFCON 2027 (Kenya, Uganda, Tanzania co-host) — see also D1
 
 - **Opportunity:** stadium upgrades, a football ticketing culture, and a flood of fan zones, watch parties and side events around the tournament.
 - **Reality:** official tournament ticketing is controlled by CAF and its chosen provider. **Do not plan revenue on official AFCON match tickets.** Target **fan zones, watch parties, hospitality, side concerts and local-league football**, and position Vuka as the reliable gate system for those.
@@ -501,6 +514,8 @@ Secondary. Receipt + PDF. Mainly for corporate and diaspora buyers.
 
 ## B12. Spatial and venue experience (2D-first, 3D progressive)
 
+> **Superseded for stadium events by D3.** B12 still applies to non-stadium venues.
+
 ### B12.1 Defaults
 
 - **GA events:** no map, or a simple illustrated zone map (static SVG < 50 KB).
@@ -815,6 +830,8 @@ SENTRY_DSN= ; TURNSTILE_SITE_KEY= ; TURNSTILE_SECRET_KEY=
 
 ## C1. Phased roadmap
 
+> **Superseded by D8** (football and stadium sequencing). Kept for reference.
+
 Each phase ends with **acceptance criteria**. Durations assume a team of 3–4 engineers, 1 product/design and 1 ops/partnerships lead. Partnership lead times (PSP onboarding, WhatsApp verification, sender ID, ODPC) **start in week 1 in parallel**.
 
 ### Phase 0 — Foundations (weeks 0–3)
@@ -938,6 +955,283 @@ Illustrative per paid ticket. **⚠ VERIFY every cost line** with current provid
 
 ---
 
+# PART D — FOOTBALL AND STADIUM FOCUS (REVISION 2)
+
+> Confirmed market focus: **football matches and stadium functions**. This part overrides Parts A–C wherever they conflict. Facts marked **⚠ VERIFY** (capacities, venue status, fees, federation and CAF rules) must be confirmed with the venue operator, the federation or counsel.
+
+## D1. The football and stadium market: what is different
+
+| Factor | Implication for Vuka |
+|---|---|
+| **Low terrace prices** (domestic league terraces are typically a few hundred shillings **⚠ VERIFY**) | A % fee on a KES 200–500 ticket cannot cover M-Pesa, SMS and support costs. You need **flat per-ticket fees and/or B2B pricing to clubs and venues** (D7). |
+| **Demand is spiky** | Most league fixtures draw modest crowds. **Derbies** (for example Gor Mahia vs AFC Leopards, "Mashemeji"), **Harambee Stars** qualifiers, continental club fixtures and big stadium concerts bring huge spikes and crush risk. The system must be built for the peak: waiting room, flash-sale inventory, gate throughput. |
+| **Matchday walk-up culture** | Many fans decide on the day and historically paid cash at the gate, which leaks revenue. **Gate sales and pre-gate QR posters ("scan → pay → enter")** are core, not optional. |
+| **Gate integrity is the real pain** | Gate crashing, fake tickets, steward collusion and cash leakage. Kenya's recent hosting of CAF competitions saw **gate-security breaches at Kasarani that drew CAF sanctions and warnings** **⚠ VERIFY** details. Organizers and the government now care a great deal about controlled access. **This is Vuka's strongest pitch.** |
+| **Segregation and safety** | Home and away fans must be separated. Section capacities are licensed. Real-time occupancy matters for safety officers. 3D and 2D section maps are **operational tools**, not just sales tools. |
+| **Few, powerful buyers** | Sports Kenya (national stadiums), county governments (county stadiums), FKF and league bodies, top clubs, promoters who hire stadiums, and CAF for official tournament matches. Sales are **B2B and relationship-led**. |
+| **Government payment rails** | Government-owned venues and government-organised events may require collection via **eCitizen** or other official channels **⚠ VERIFY**. Vuka must support a **"gate-and-credential only" mode** where payment happens elsewhere and Vuka imports the paid list and runs access control. |
+| **Stadium functions beyond football** | Rugby (for example Safari Sevens), athletics (for example Kip Keino Classic at Nyayo **⚠ VERIFY**), big stadium concerts, crusades and prayer days, national-day celebrations (often free but access-controlled), graduations, political and corporate rallies. Many are **free but ticketed for capacity and security**. Vuka should support **free accreditation at stadium scale**. |
+| **AFCON 2027 window** | Stadium upgrades (Kasarani, Nyayo, new Talanta Stadium **⚠ VERIFY** status), plus the national push to prove Kenya can run safe stadiums. Official match ticketing belongs to CAF's provider. The opportunity is: **warm-up friendlies, the league, fan zones, stadium concerts, and becoming the reference access-control system for Kenyan venues before and after the tournament.** |
+
+### Target venues (seed and pilot list)
+
+| Tier | Venues | Notes |
+|---|---|---|
+| National (Sports Kenya) | Moi International Sports Centre **Kasarani**, **Nyayo** National Stadium, **Talanta** Stadium (new) | Flagship 3D models. Confirm current capacities and stand names with the operator **⚠ VERIFY** |
+| Military / institutional | **Ulinzi** Sports Complex | Access constraints; confirm permissions |
+| County stadiums | Kenyatta Stadium Machakos, Kipchoge Keino Eldoret, Bukhungu Kakamega, Jomo Kenyatta Kisumu (Mamboleo) / Moi Stadium Kisumu, Mombasa (Mombasa Municipal), Afraha Nakuru **⚠ VERIFY** names and status | Host league matches. Cheaper procedural 3D (D3.4) |
+| Event grounds | Uhuru Gardens, Carnivore grounds, Ngong Racecourse | GA and concert layouts using the `Center_*` and pitch-floor zones |
+
+## D2. Stadium event types and inventory model
+
+### D2.1 Event templates
+
+| Template | Typical layout | Inventory | Special rules |
+|---|---|---|---|
+| **League match** | Terraces GA + main stand reserved/semi-reserved + VIP | GA counters per stand + reserved rows in VIP | Low price; gate sales on; away allocation optional |
+| **Derby / high-risk match** | Strict home/away segregation, buffer zones | Per-stand caps; **away stand sold only via the away club's allocation link** | Per-phone cap (for example 4), named tickets optional, transfer cut-off 24h, no gate sales once a stand is near capacity |
+| **National team / continental match** | Full stadium, hospitality, press, accreditation | Reserved seating across all stands | Federation/CAF accreditation zones; ID-linked tickets if mandated |
+| **Stadium concert** | Pitch becomes standing floor (Golden Circle, Floor GA) + stands | `Floor_*` zones GA + stands reserved/GA + tables in VVIP | Stage swaps via `Center_EndStage` / `Center_360Stage`; obstructed-view seats flagged |
+| **Rugby/athletics meeting** | Multi-day passes | Day passes + weekend passes | `admissions_allowed` > 1, per-day windows |
+| **Function (crusade, national day, graduation)** | Free accreditation or invitation | Free RSVP with capacity per stand | Bulk issue to institutions (churches, schools, ministries) with group codes |
+
+### D2.2 Mesh contract additions (extends the original naming contract)
+
+- Pitch zones for concerts and functions: `Floor_GoldenCircle`, `Floor_GA_A`, `Floor_GA_B`, `Floor_Accessible`.
+- Segregation: `Buffer_*` meshes (never sellable). `Sec_Away_*` sections, flagged `allocation: "away"`.
+- Hospitality: `Box_01..Box_N` (corporate boxes) and `Lounge_*`.
+- Operations (admin view only): `Turnstile_Bank_*`, `Gate_N`, `Exit_*`, `Medical_*`, `Police_Post_*`, `Muster_*`.
+- Sponsor inventory: `Board_LED_*`, `Banner_*` (see D3.5).
+- Each section gets `licensed_capacity`, `allocation` (`home` | `away` | `neutral` | `hospitality` | `media` | `closed`) and `nearest_gates`.
+
+### D2.3 Tier presets for football (organizer can edit)
+
+| Preset | Example |
+|---|---|
+| Terrace (GA) | Per stand, cheapest |
+| Main Stand / Covered | Semi-reserved (block, not seat) or reserved |
+| VIP | Reserved seat, covered, food voucher add-on |
+| VVIP / Hospitality | Reserved, lounge access zone, parking add-on, meal |
+| Corporate Box | `table` booking mode (bundle 8–20), invoice/PO checkout |
+| Student / Child / Women's day | Discount tiers with **gate verification flag** (show student ID at the turnstile) |
+| Away allocation | Separate tier, link-only, sold by the away club |
+| Season ticket | See D5 |
+
+## D3. 3D strategy for stadiums (revised)
+
+### D3.1 Principle
+
+**3D for choosing a section, 2D for choosing a seat, zero WebGL for buying a terrace ticket.** That keeps 3D as the signature experience without costing terrace sales on low-end phones.
+
+### D3.2 Buyer flow on vuka.ke/e/[slug]
+
+1. **Instant shell (no 3D):** match card (teams, crests, kickoff, venue), tier list with prices and "left" badges, big **"Quick Buy Terrace"** button. Usable within 2.5s on slow 4G.
+2. **Progressive 3D load (top 55% viewport, as in the original spec):** after first paint, if the device passes the capability check (WebGL2, `navigator.deviceMemory ≥ 3`, no Save-Data, effective connection not 2G or slow 3G), stream the stadium GLB. Until it loads, the same area shows the **2D SVG stadium** (generated from the same spatial JSON), so the layout never jumps.
+3. **3D section picker:** sections coloured by tier and **live availability** (green, amber, red, grey for closed or away). Tap a section to fly the camera there and open the drawer for that section.
+4. **Seat POV preview** ("View from your seat") for reserved sections. This is the key conversion tool for VIP, VVIP and boxes.
+5. **2D seat grid** in the bottom drawer (vaul) for picking exact seats, with "Best available" as the default.
+6. Checkout as normal (M-Pesa STK first).
+
+Low-end devices get the same flow with the 2D SVG stadium, and section taps behave identically. Keep the user-facing **[3D | 2D] toggle** from the original spec.
+
+### D3.3 Asset budgets (stadium-specific)
+
+| Asset | Budget |
+|---|---|
+| Flagship stadium GLB (Kasarani, Nyayo, Talanta) | ≤ 1.2 MB (Draco/Meshopt + KTX2), ≤ 15k triangles, baked AO (original spec values were right for stadiums; tighten where possible) |
+| Concert overlay (stage, floor zones) | ≤ 150 KB separate GLB, swapped in by `active_centerpiece` |
+| three.js + R3F chunk | Lazy, split, cached by service worker after first visit |
+| 2D SVG stadium | ≤ 80 KB, generated server-side from spatial JSON |
+| POV renders | Pre-rendered **WebP stills per section** (≈ 30–60 KB each) as fallback for non-3D devices, so low-end buyers still get "view from seat" |
+
+### D3.4 Procedural stadiums for county venues
+
+Modelling every county stadium in Blender is expensive. Build a **parametric stadium generator** (the original spec's `ProceduralStadium.tsx`, extended). The inputs are pitch dimensions, stand list (side, rows, rake, roof yes/no, capacity) and gate positions. It outputs a lightweight mesh plus the 2D SVG. Onboarding a new county stadium takes **hours, not weeks**. Hand-model only flagship venues.
+
+### D3.5 Where 3D makes money (justifies the investment)
+
+1. **Hospitality and VIP conversion:** seat POV, box previews, upgrade upsell (PartyPlus+ moves to **Phase 1** for stadiums).
+2. **Ops heatmap (admin.vuka.ke):** live 3D occupancy per section from scan events, turnstile bank flow rates, capacity alerts. This is what you sell to **Sports Kenya, county governments, police and safety officers**.
+3. **Sponsor inventory:** pitch-side boards and banners in the 3D model can show **sponsor creative per event** (rotated in through `spatial_overrides_json`). This is a sellable sponsorship asset that pays for 3D modelling.
+4. **Concert layouts:** promoters hiring stadiums can see stage placement, obstructed views and floor capacity before pricing (Venue Studio).
+5. **Safety planning:** exits, muster points and segregation buffers shown in 3D for briefing stewards and police (admin view only, never public).
+
+## D4. Matchday operations: gates, turnstiles, segregation, stewarding
+
+### D4.1 Turnstile integration (new, critical for stadiums)
+
+- Stadiums with **electronic turnstiles** (installed or planned at national stadiums **⚠ VERIFY** model and vendor): integrate through the turnstile vendor's **access-control controller API**, or install a **Vuka Gate Edge box** (a small Linux mini-PC per turnstile bank on the local network) that:
+  - holds the event public key, revocation list and check-in state (no secrets, per B9);
+  - verifies QR payloads from the turnstile's barcode reader and opens the turnstile within 300 ms;
+  - syncs scan state between banks over the LAN in near real time (avoids offline duplicates) and uploads to the cloud when online.
+- Turnstile readers may not handle **rotating QR**. Make sure Type S (static signed) QR payloads fit reader density limits, and keep rotating QR for handheld-scanner lanes. Test with the actual readers.
+- Stadiums **without** turnstiles: handheld scanner lanes (B10) with **one-way barrier queues**. Recommend **ruggedised Android scanners** (built-in 2D imager) for high-volume gates instead of usher phone cameras.
+
+### D4.2 Segregation enforcement
+
+- Each ticket's certificate carries `zones` and `entry_gate_ids` (B9). Away tickets are valid **only at away gates**. Scanning at a home gate gives a red **"WRONG GATE → Gate 12"** with a directional hint.
+- Sales rules: the away allocation is sold only through the away club's link or code. Per-phone caps apply across tiers. Buying in both home and away sections from one phone is flagged.
+- Buffer sections are never sellable.
+
+### D4.3 Matchday sales
+
+- **Pre-gate "Scan to Buy" posters** around the stadium approach: a QR code to the event page and a USSD short code. Fans buy in the queue and enter with an SMS or WhatsApp ticket. This replaces cash at the gate.
+- **Usher-assisted gate sales** (B10.3) at designated sales windows, **not at turnstiles** (keeps entry lanes moving).
+- **Stand sell-out:** automatically closes online and gate sales for that stand at `licensed_capacity − safety margin`.
+- **Sales cut-off:** configurable (for example kickoff + 30 min).
+
+### D4.4 Stewarding and command centre
+
+- **Stadium Control view** (admin.vuka.ke/control): 3D/2D heatmap of occupancy per section, ingress rate per gate, denied scans by reason (duplicate, wrong gate, revoked, fake signature), device health, and alerts at 80%, 90% and 100% of licensed capacity.
+- **Steward roles:** gate supervisor, steward, safety officer (read-only control view), police liaison (read-only).
+- **Incident log** (hash-chained audit): gate closure, override admissions, ejections, medical calls. Exportable for the post-match safety report.
+- **Post-match report** automatically generated: attendance by section, revenue, denied scans, overrides, incidents. This is what Sports Kenya, the federation or CAF commissioners ask for.
+
+### D4.5 Postponements and sanctions (common in football)
+
+- **Fixture changes:** kickoff time or date changes are pushed to all ticket holders via WhatsApp/SMS. Tickets carry over automatically. A refund window opens.
+- **Behind-closed-doors sanctions or abandoned matches:** one-click mass refund, or carry-over policy per organizer settings.
+- **Venue change:** re-map tiers to the new venue's sections, using an assisted mapping tool, and reissue credentials.
+
+## D5. Clubs, season tickets and memberships
+
+Clubs are recurring customers with recurring fans. This is the **retention engine**.
+
+- **Club workspace:** a club is an organization with fixtures auto-created from the season schedule (import CSV, or the league fixture list if available).
+- **Season tickets:** one purchase grants a credential valid for all home fixtures in a named seat or stand. **Lipa Pole Pole is ideal here** (pay over 2–3 months before the season). Unused match seats can be **released for resale** with credit back to the holder (B14), which fills the stadium and rewards loyalty.
+- **Membership cards (digital):** paid membership (annual) unlocks member pricing, priority windows for derbies, and voting or AGM eligibility if the club uses it. Delivered as a credential in the PWA and as an SMS code.
+- **Priority sale windows:** members first (48h), then season-ticket holders' guests, then general sale. This fairly allocates scarce derby tickets and drives membership revenue.
+- **Club CRM (consented):** attendance history, member segments, and fan-communication tools that respect DPA consent rules (A4.3).
+- **Merch pickup at the stadium** (original spec's merch module): club shop pre-orders collected at `Booth_Merch_*`. Moves to Phase 2 for clubs.
+
+## D6. Safety, security and regulatory requirements for sport
+
+| Area | Requirement | Product response |
+|---|---|---|
+| Capacity | Never exceed licensed or safe capacity per section | Per-section hard caps in the hold RPC (including comps and accreditation) |
+| Segregation | Separate home and away fans; buffer zones | D4.2 |
+| Accreditation | Media, officials, stewards, police, vendors, VIPs need zone-scoped passes | Accreditation module: bulk import, photo upload optional, zone matrix, printable badges with signed QR |
+| Named / ID-linked tickets | May be required for high-risk or CAF matches **⚠ VERIFY** current CAF and federation regulations | Per-event toggle: name required; optional ID last-4 or full ID (encrypted, blind-indexed, auto-purged after the event); spot checks at the gate |
+| Banned fans | Clubs, federation or courts may ban individuals **⚠ VERIFY** legal basis | Ban list by phone or ID blind index, blocking purchase. Strict governance: only the federation or club with legal basis, audit-logged, with an appeal process and a DPIA entry |
+| Police and county permits | Public events need notification and permits | Required uploads before an event can go on sale (B15) |
+| Data protection | Scan telemetry is personal data when linked to buyers | Aggregate for heatmaps; link to individuals only for investigations; retention limits |
+| Official tournaments | CAF/FIFA control ticketing for their competitions | Out of scope as seller; offer **access-control-only mode** to venue operators if invited |
+
+## D7. Football unit economics and B2B pricing
+
+### D7.1 Why a % fee alone fails for football
+
+A KES 300 terrace ticket at 5% gives a KES 15 fee. M-Pesa collection, an SMS or WhatsApp delivery and a support share can cost about the same or more **⚠ VERIFY** current rates. Terrace volume at a percentage fee loses money.
+
+### D7.2 Recommended pricing model
+
+| Revenue line | Model (to validate) |
+|---|---|
+| **Buyer booking fee** | **Flat** per ticket: for example KES 20 on terraces, KES 50 on VIP; capped %. Shown all-in |
+| **Organizer % fee** | 3–5% on tickets ≥ KES 1,000 (VIP, VVIP, hospitality) |
+| **Venue / club SaaS** | Monthly or season licence for the gate system, Stadium Control and accreditation (per stadium or per club), including hardware rental |
+| **Gate-only mode** | Per-scan fee (for example KES 2–5 per admission) when payment runs on eCitizen or another rail |
+| **Hardware** | Rent ruggedised scanners and Gate Edge boxes per matchday or season |
+| **Sponsorship** | 3D sponsor boards and banners, rev share with venue or club |
+| **Hospitality** | Higher % on boxes and VVIP (high value, low volume) |
+| **Season tickets / memberships** | % fee + Lipa Pole Pole convenience fee (flat, not interest) |
+| **Resale** | Fee split on official resale |
+
+### D7.3 Illustrative matchday (derby, 25,000 attendance, ⚠ all figures hypothetical)
+
+| Line | Assumption | KES |
+|---|---|---|
+| Terrace 20,000 × flat fee 20 | Buyer fee | 400,000 |
+| VIP/VVIP 4,500 × avg 1,500 × 5% + flat 50 | Fees | 562,500 |
+| Boxes 20 × 50,000 × 5% | Fees | 50,000 |
+| Gate system fee (per match) | Flat | 50,000 |
+| **Gross platform revenue** | | **≈ 1.06M** |
+| Less processing, messaging, ops staff, hardware wear | | (est. 40–55%) |
+
+The point: football is a **volume and B2B** business, not a percentage-of-cheap-tickets business. The B2B lines (SaaS, hardware, sponsorship) smooth out the spiky match calendar.
+
+## D8. Revised roadmap (supersedes C1)
+
+Partnership lead times (PSP, WhatsApp, sender ID, ODPC, **Sports Kenya / club MoUs**, venue modelling consent) start in week 1.
+
+### Phase 0 — Foundations (weeks 0–4)
+
+As C1 Phase 0, plus: venue operator MoU for **one flagship stadium** and **one or two pilot clubs**; site surveys of gates and turnstiles; spatial JSON for the pilot stadium; turnstile vendor contact.
+
+### Phase 1 — "Stadium MVP" (weeks 5–14)
+
+- Football event templates; GA stands + reserved VIP; away allocation; per-stand caps; price phases.
+- **Event page: instant shell + 2D SVG stadium + 3D section picker (capability-gated) + seat POV stills.** Flagship GLB for the pilot stadium.
+- M-Pesa STK via PSP, Airtel, card; reconciliation; "I paid" flow; **gate sales + pre-gate Scan-to-Buy posters + USSD (shared code)**. USSD moves here because football fans need it.
+- WhatsApp/SMS delivery; Type S and C credentials; segregation-aware gate rules.
+- Gate PWA on ruggedised scanners; enrolment; offline partitioning; **Stadium Control view (2D heatmap)**.
+- Organizer and club console (mobile): fixtures, tiers, comps, accreditation (basic), post-match report.
+- **Accept:** 3 pilot league matches + 1 high-attendance fixture. 0 double-sold seats. 0 duplicate admits. Gate ≥ 30 scans/min/lane (handheld). Payment→ticket p95 ≤ 20s. 3D loads on ≥ 60% of visiting devices without hurting conversion (A/B against 2D-only).
+
+### Phase 2 — "Matchday at scale" (weeks 15–24)
+
+- **Turnstile integration / Gate Edge boxes** at the flagship stadium; LAN mesh sync.
+- **3D Stadium Control heatmap**; incident log; capacity alerts.
+- Type R rotating credentials and transfers with derby cut-offs; named-ticket toggle.
+- **Season tickets + memberships + priority windows**; Lipa Pole Pole for season tickets; Chama for groups.
+- **PartyPlus+ upgrades** (3D POV upsell); hospitality boxes with invoice checkout.
+- Waiting room + bot protection for derbies; load test at 5,000 checkouts/min.
+- **Procedural stadium generator** for county venues; onboard 3–5 county stadiums.
+- **Accept:** a full-stadium derby or national-team fixture run end-to-end. Post-match safety report accepted by the venue operator. Season-ticket Lipa Pole Pole completion ≥ 70%.
+
+### Phase 3 — "Stadium platform" (weeks 25–36)
+
+- Concert layouts (floor zones, stage swaps) and Venue Studio for promoters hiring stadiums.
+- 3D sponsor inventory management; official resale (season-ticket seat release); merch pickup.
+- Accreditation v2 (photo badges, zone matrix for CAF-style events); gate-only mode for external payment rails.
+- Payout advances for clubs and promoters with risk scoring; eTIMS automation.
+- **Accept:** a stadium concert and a multi-day rugby or athletics meeting delivered. First sponsor-board revenue. 10+ venues live.
+
+### Phase 4 — AFCON 2027 window and region (weeks 37+)
+
+- Fan zones and watch parties at scale; stadium ops toolkit offered to venues; regional rails (Uganda, Tanzania) **⚠ VERIFY** licensing; public organizer API.
+
+## D9. Revised go-to-market (supersedes C2)
+
+1. **Lead with gate integrity, not 3D.** The pitch to Sports Kenya, county sports departments and clubs: *"We stop gate leakage and fake tickets, give you live head counts and a post-match safety report, and your fans buy on M-Pesa or USSD in seconds."* Then show the 3D Stadium Control and seat POV. That's the "wow" that closes.
+2. **Pilot with one big club.** Two big Nairobi clubs (for example Gor Mahia and AFC Leopards) have the largest fan bases and the derby. One club partnership plus one stadium MoU is the beachhead **⚠ VERIFY** existing ticketing contracts.
+3. **Prove it on a derby.** One well-run derby (no gate crash, live heatmap, accurate revenue report) is a reference case for the whole market.
+4. **Offer revenue guarantees or transparency.** Clubs historically lose gate revenue to leakage. Offer a **real-time revenue dashboard shared with club officials and the league** and same-week settlement.
+5. **Fan adoption on matchday:** street teams with posters and USSD codes at the stadium approach, M-Pesa-only messaging in Kiswahili and Sheng, radio and fan-group WhatsApp promotion, club captains and influencers.
+6. **County expansion:** procedural stadiums plus a county-government package (gate system for all county stadium events, including national-day celebrations and crusades).
+7. **Concert promoters hiring stadiums:** 3D layout and pricing tools plus proven stadium gate operations.
+8. **Federation and league relationship:** position Vuka as the access-control standard for top-flight matches. Comply with any league ticketing guidelines.
+
+## D10. Football-specific risks and KPIs
+
+### Risks (additions to C4)
+
+| Risk | Likelihood | Impact | Mitigation |
+|---|---|---|---|
+| Gate crash or crush at a high-risk match | Med | Severe (safety) | Capacity caps, segregation, Stadium Control alerts, police liaison, sales cut-offs; Vuka never overrides safety officer decisions |
+| Turnstile vendor won't integrate | Med | High | Gate Edge box with reader passthrough; handheld lanes fallback |
+| Government venue requires eCitizen payment | Med | High | Gate-only mode with per-scan pricing |
+| Existing ticketing contracts with clubs or venues | Med | Med | Target contract renewals; offer gate-only mode alongside the incumbent |
+| Low per-ticket margin on terraces | High | High | Flat buyer fee + B2B SaaS + sponsorship (D7) |
+| 3D hurts terrace conversion | Med | Med | Quick Buy bypasses 3D; A/B test; 2D auto-fallback |
+| Political or official pressure to issue mass comps | Med | Med | Comp quotas, audit chain, capacity caps on comps |
+| Ban-list misuse or data-protection complaint | Low–Med | Med | Legal-basis check, governance, DPIA, appeals |
+
+### KPIs (additions to C6)
+
+| KPI | Target |
+|---|---|
+| Revenue leakage vs. previous season (club-reported gate revenue per attendee) | ↑ 30%+ |
+| Cash share of matchday sales | ↓ below 10% |
+| Ingress rate per turnstile bank | ≥ 600 fans/hour/bank **⚠ VERIFY** turnstile specs |
+| Time from gates open to 90% of ticketed fans inside | Tracked and improving per match |
+| Duplicate / fake / wrong-gate denials | Tracked; 0 successful duplicate admits |
+| 3D load rate and 3D vs 2D conversion | 3D does not lower conversion; VIP conversion ↑ with POV |
+| Season-ticket and membership renewals | ≥ 60% |
+| Venues and clubs live | 1 flagship + 2 clubs (Phase 1) → 10+ venues (Phase 3) |
+
+---
+
 ## Appendix 1 — Original → revised mapping (quick reference)
 
 | Original element | Status |
@@ -945,7 +1239,7 @@ Illustrative per paid ticket. **⚠ VERIFY every cost line** with current provid
 | Subdomain topology (4 hosts) | **Kept**, `proxy.ts` (Next 16), payments isolated |
 | KryptoShield AES-256-GCM | **Upgraded**: envelope encryption + blind index + key versioning |
 | NexusLink settlement adapter | **Upgraded**: licensed PSP agency model, failover, double-entry ledger |
-| 3D stadium core UX | **Demoted** to progressive enhancement (phase 3) |
+| 3D stadium core UX | **Kept as core for stadium events (Revision 2, D3)**, capability-gated with auto 2D fallback; terrace Quick Buy never loads WebGL |
 | Mesh naming and spatial JSON | **Kept**, also generates the 2D SVG |
 | Lipa Pole Pole | **Kept + fixed** (fair cancellation, reminders, Ratiba) |
 | Squad Split-Pay | **Renamed to Chama**, longer TTL, "cover the rest" |
